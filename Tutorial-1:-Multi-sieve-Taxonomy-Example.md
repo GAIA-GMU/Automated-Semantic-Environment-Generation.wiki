@@ -59,15 +59,15 @@ res = HierarchyGeneration.SynsetResolver(ambigious_words,method = "multi-sieve",
 ```
 After we set up the synset resolver, we need strategies for it to try. We use the three strategies used in Balint and Allbeck 15, resolving based on synset information, on definition comparison (Lesk's algorithm) and on Wu-Palmer similarity. The second argument in each strategy is how the system should compare actions. There are three types of strategies: independent, dependent, and dependent-repeat. Independent considers each possible action independently. Dependent metrics consider all actions at once, once. Dependent-repeat considers all actions, and continues to run the metric until there is no change (addition of found synsets). 
 ```
-    methods=[(HierarchyGeneration.synsetResolve,'independent'),     #Performs resolution on the properties of the synset (synonyms and such). Single pass and don't care about the other elements
+methods=[(HierarchyGeneration.synsetResolve,'independent'),     #Performs resolution on the properties of the synset (synonyms and such). Single pass and don't care about the other elements
              (HierarchyGeneration.definitionResolve,'independent'), #Performs resoultion on the definition of the candidates. Single pass as well
              (HierarchyGeneration.pathResolve,'dependent-repeat')]  #Wu-palmer similarity to build up the synsets. Continues on all synsets until there is no change in the list
 ```
 Finally, we run the solver and get our answers. We print them out and build a forest based on them, which is then also printed.
 ```
-    res.resolveSynsets(generators,methods)
-    answers = res.getAnswers()
-    printAnswers(answers)
-    forest = res.buildWordNetForest()
-    printBFS(forest)
+res.resolveSynsets(generators,methods)
+answers = res.getAnswers()
+printAnswers(answers)
+forest = res.buildWordNetForest()
+printBFS(forest)
 ```
